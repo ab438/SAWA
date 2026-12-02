@@ -1,0 +1,520 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suede Trench Jacket | SAWA</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+
+<style>
+#pdpMain { position:relative; }
+
+.gallery-arrow {
+position:absolute;
+top:50%;
+transform:translateY(-50%);
+z-index:5;
+width:42px;
+height:42px;
+border:0;
+border-radius:50%;
+background:rgba(255,255,255,.88);
+color:#241b1d;
+font-size:30px;
+line-height:1;
+cursor:pointer;
+display:grid;
+place-items:center;
+box-shadow:0 2px 12px rgba(0,0,0,.14);
+}
+
+.gallery-prev { left:14px; }
+.gallery-next { right:14px; }
+
+.sawa-color-picker {
+margin:20px 0;
+}
+
+.sawa-color-heading {
+display:flex;
+gap:8px;
+margin-bottom:12px;
+font-size:14px;
+}
+
+.sawa-color-options {
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+}
+
+.sawa-color-btn {
+display:flex;
+align-items:center;
+gap:8px;
+padding:9px 15px;
+border:1px solid #ddd;
+border-radius:30px;
+background:#fff;
+cursor:pointer;
+font-size:13px;
+}
+
+.sawa-color-btn.active {
+border:1px solid #762b3b;
+background:#f8f0ed;
+}
+
+.color-circle {
+width:17px;
+height:17px;
+border-radius:50%;
+display:inline-block;
+border:1px solid #ccc;
+}
+
+.color-circle.beige { background:#cbb99e; }
+.color-circle.burgundy { background:#762b3b; }
+
+.pdp-thumb.active {
+border:2px solid #762b3b;
+}
+
+.pdp-main-img img {
+width:100%;
+height:100%;
+object-fit:cover;
+}
+</style>
+</head>
+
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" id="siteHeader">
+<div class="container-x">
+<div class="nav-inner">
+
+<a class="brand" href="index.html">SAWA<span class="dot"></span></a>
+
+<nav aria-label="Primary">
+<ul class="nav-links">
+<li><a href="index.html#new">New In</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="services.html">Services</a></li>
+</ul>
+</nav>
+
+<div class="nav-actions">
+<button aria-label="Open cart" class="icon-btn cart-pill" id="cartOpen">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+<path d="M6 8h12l-1 12H7L6 8Z"></path>
+<path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
+</svg>
+<span class="cart-count" id="cartCount">0</span>
+</button>
+
+<button aria-label="Open wishlist" class="icon-btn" id="wishlistOpen">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+<path d="M12 20s-7-4.5-9.5-9C1 8 2.5 4.5 6 4.5c2 0 3 1.2 3.8 2.3C10.6 5.7 11.7 4.5 13.7 4.5c3.5 0 5 3.5 3.5 6.5C15.7 15.5 12 20 12 20Z"></path>
+</svg>
+<span class="cart-count" id="wishlistCount">0</span>
+</button>
+
+<button aria-expanded="false" aria-label="Open menu" class="icon-btn nav-toggle" id="navToggle">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+<path d="M4 7h16M4 12h16M4 17h16"></path>
+</svg>
+</button>
+</div>
+</div>
+</div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+
+<aside aria-label="Mobile menu" class="mobile-nav" id="mobileNav">
+<div class="mobile-nav-head">
+<span class="brand">SAWA<span class="dot"></span></span>
+<button aria-label="Close menu" class="icon-btn" id="navClose">✕</button>
+</div>
+<ul>
+<li><a href="index.html#new">New In</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="services.html">Services</a></li>
+</ul>
+</aside>
+
+<main id="main">
+
+<section class="section-tight">
+<div class="container-x">
+<div class="pdp-grid">
+
+<div class="pdp-gallery">
+
+<div class="pdp-thumbs" id="pdpThumbs"></div>
+
+<div class="pdp-main-img" id="pdpMain" role="button" tabindex="0">
+<img id="pdpMainImg" src="" alt="Suede Trench Jacket" fetchpriority="high">
+<span class="zoom-hint">Zoom</span>
+<button aria-label="Previous photo" class="gallery-arrow gallery-prev" data-gallery-prev type="button">‹</button>
+<button aria-label="Next photo" class="gallery-arrow gallery-next" data-gallery-next type="button">›</button>
+</div>
+
+</div>
+
+<div class="pdp-info">
+
+<span class="pdp-cat">Women · Outerwear</span>
+
+<h1 class="pdp-title" id="pdp-title">Suede Trench Jacket</h1>
+
+<div class="pdp-rating">
+<span class="stars">★★★★★</span>
+<span>4.8</span>
+<span>·</span>
+<a href="#reviews" id="jumpReviews">reviews</a>
+</div>
+
+<div class="pdp-price">
+<span class="now sale">2000 LE <del>2500 LE</del></span>
+</div>
+
+<div class="sawa-color-picker">
+<div class="sawa-color-heading">
+<span>Color:</span>
+<strong id="selectedColor">Beige</strong>
+</div>
+
+<div class="sawa-color-options">
+
+<button type="button" class="sawa-color-btn active" data-color="Beige" aria-pressed="true">
+<span class="color-circle beige"></span>
+Beige
+</button>
+
+<button type="button" class="sawa-color-btn" data-color="Burgundy" aria-pressed="false">
+<span class="color-circle burgundy"></span>
+Burgundy
+</button>
+
+</div>
+</div>
+
+<p>
+Cairo and Giza 75 LE <br>
+Alexandria 85 LE <br>
+Upper Egypt 95 LE
+</p>
+
+<div class="pdp-actions">
+
+<div aria-label="Quantity" class="qty-stepper">
+<button aria-label="Decrease quantity" id="qtyMinus" type="button">−</button>
+<span aria-live="polite" class="q" id="qtyVal">1</span>
+<button aria-label="Increase quantity" id="qtyPlus" type="button">+</button>
+</div>
+
+<button class="btn-v btn-wine"
+data-id="suede-trench"
+data-img=""
+data-name="Suede Trench Jacket"
+data-price="2000"
+id="pdpAdd">
+Add to Cart — 2000 LE
+</button>
+
+</div>
+
+<div class="pdp-meta"></div>
+
+</div>
+</div>
+
+<div class="pdp-tabs" id="sizeguide">
+
+<div class="tab-nav" role="tablist">
+<button aria-selected="true" class="tab-btn active" data-tab="details" id="tab-details" role="tab">Details</button>
+<button aria-selected="false" class="tab-btn" data-tab="size" id="tab-size" role="tab">Size &amp; Fit</button>
+<button aria-selected="false" class="tab-btn" data-tab="reviews" id="tab-reviews" role="tab">Reviews</button>
+</div>
+
+<div aria-labelledby="tab-details" class="tab-panel active" data-panel="details" role="tabpanel">
+<div class="prose">
+<p>A timeless take on the classic trench jacket.
+
+Crafted from premium suede fabric, this piece features a beautifully structured silhouette, complemented by a matching belt that defines the waist and adds a refined touch to the design.
+
+Fully lined on the inside for added comfort and a polished finish, making it the perfect blend of elegance, style, and practicality.
+
+A statement piece designed to elevate your everyday wardrobe</p>
+</div>
+</div>
+
+<div aria-labelledby="tab-size" class="tab-panel" data-panel="size" role="tabpanel">
+<div class="prose"></div>
+<table class="size-table">
+<thead>
+<tr><th>Size</th><th>S/M (cm)</th><th>L/XL (cm)</th></tr>
+</thead>
+<tbody>
+<tr><td>Jacket Length</td><td>63</td><td>63</td></tr>
+<tr><td>Bust Cirvumference</td><td>140</td><td>150</td></tr>
+<tr><td>Biceps Circumference</td><td>60</td><td>63</td></tr>
+<tr><td>Sleeve Length</td><td>70</td><td>70</td></tr>
+</tbody>
+</table>
+</div>
+
+<div aria-labelledby="tab-reviews" class="tab-panel" data-panel="reviews" id="reviews" role="tabpanel">
+<div class="reviews-summary">
+<div class="rev-score">
+<div class="big">4.8</div>
+<div class="stars">★★★★★</div>
+<div class="cnt">Based on reviews</div>
+</div>
+</div>
+
+<div class="review">
+<div class="review-head">
+<div><div class="n">Soso</div><div class="v">✓ Verified buyer</div></div>
+<div class="d">2 days ago</div>
+</div>
+<div class="stars">★★★★★</div>
+<p>المنتجات جميلة جدًا وخامتها شكلها ممتاز، والتصميمات شيك ومميزة وفيها ذوق عالي ❤️</p>
+</div>
+
+<div class="review">
+<div class="review-head">
+<div><div class="n">Dina</div><div class="v">✓ Verified buyer</div></div>
+<div class="d">1 day ago</div>
+</div>
+<div class="stars">★★★★★</div>
+<p>بجد المنتجات تحفة! ❤️ الخامات شكلها راقي والتفاصيل جميلة جدًا، والموديلات عصرية وأنيقة وتناسب أكتر من ستايل.</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+</main>
+
+<footer class="site-footer">
+<div class="container-x">
+<div class="footer-top">
+<div>
+<span class="brand">SAWA<span class="dot"></span></span>
+<div class="footer-social">
+<a aria-label="Vesta on Instagram" href="https://www.instagram.com/sawa__eg?vrfl=ZXNjc3Zkc3Y5bXo5"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="5" width="18" x="3" y="3"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17" cy="7" fill="currentColor" r="1" stroke="none"></circle></svg></a>
+
+</div>
+</div>
+
+<div class="footer-col">
+<h4>Shop</h4>
+<ul><li><a href="index.html#shop">Women</a></li></ul>
+</div>
+</div>
+
+<div class="footer-bottom">
+<p>© 2026 SAWA Studio. All rights reserved.</p>
+</div>
+</div>
+</footer>
+
+<div class="scrim" id="cartScrim"></div>
+
+<aside aria-label="Shopping cart" aria-modal="true" class="cart-drawer" id="cartDrawer" role="dialog">
+<div class="cart-head">
+<h2>Your Cart <span class="qty-note" id="cartQtyNote">0 items</span></h2>
+<button aria-label="Close cart" class="icon-btn" id="cartClose">✕</button>
+</div>
+<div class="cart-free">
+<div class="cart-progress"><span id="cartProgress"></span></div>
+</div>
+<div class="cart-items" id="cartItems">
+<div class="cart-empty" id="cartEmpty">
+<p>Your Cart is empty.<br>Time to find something lovely.</p>
+<button class="btn-v btn-ghost" id="cartEmptyShop">Start shopping</button>
+</div>
+</div>
+<div class="cart-foot" hidden id="cartFoot">
+<p class="cart-ship-note">Shipping &amp; taxes calculated at checkout.</p>
+<button class="btn-v btn-wine btn-block btn-lg" id="cartCheckout" type="button">Checkout</button>
+<div class="cart-continue"><button id="cartContinue">Continue shopping</button></div>
+</div>
+</aside>
+
+<div class="scrim" id="wishlistScrim"></div>
+
+<aside class="cart-drawer" id="wishlistDrawer" aria-label="Wishlist" role="dialog" aria-modal="true">
+<div class="cart-head">
+<h2>My Wishlist <span class="qty-note" id="wishlistQtyNote">0 items</span></h2>
+<button aria-label="Close wishlist" class="icon-btn" id="wishlistClose">✕</button>
+</div>
+<div class="cart-items" id="wishlistItems">
+<div class="cart-empty" id="wishlistEmpty">
+<p>Your wishlist is empty.<br>Save something lovely!</p>
+</div>
+</div>
+</aside>
+
+<div aria-label="Product image" aria-modal="true" class="lightbox" id="lightbox" role="dialog">
+<button aria-label="Close image" class="lightbox-close" id="lightboxClose">✕</button>
+<img alt="Suede Trench Jacket" id="lightboxImg" src="">
+</div>
+
+<div aria-live="polite" class="toast" id="toast" role="status">
+<span id="toastMsg">Added to bag</span>
+</div>
+
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+
+<script>
+const productColors = {
+  Beige: [
+    "بيج/WhatsApp Image 2026-12-01 at 3.16.39 PM.jpeg",
+    "بيج/WhatsApp Image 2026-12-01 at 3.16.39 PM (1).jpeg",
+    "بيج/WhatsApp Image 2026-12-01 at 3.16.39 PM (2).jpeg",
+    "بيج/WhatsApp Image 2026-12-01 at 3.16.39 PM (3).jpeg",
+    "بيج/WhatsApp Image 2026-12-01 at 3.16.39 PM (4).jpeg",
+    "بيج/WhatsApp Image 2026-12-01 at 3.16.39 PM (5).jpeg",
+    "بيج/WhatsApp Image 2026-12-01 at 3.16.39 PM (6).jpeg",
+    "بيج/WhatsApp Image 2026-12-01 at 3.16.39 PM (7).jpeg",
+    "بيج/WhatsApp Image 2026-12-01 at 3.16.39 PM (8).jpeg",
+    "بيج/WhatsApp Image 2026-12-01 at 3.16.39 PM (9).jpeg",
+    "بيج/WhatsApp Image 2026-12-01 at 3.16.39 PM (10).jpeg",
+  ],
+
+  Burgundy: [
+    "برجاندي/WhatsApp Image 2026-12-01 at 4.47.46 PM.jpeg",
+    "برجاندي/WhatsApp Image 2026-12-01 at 4.47.46 PM (1).jpeg",
+    "برجاندي/WhatsApp Image 2026-12-01 at 4.47.47 PM.jpeg",
+    "برجاندي/WhatsApp Image 2026-12-01 at 4.47.47 PM (1).jpeg",
+    "برجاندي/WhatsApp Image 2026-12-01 at 4.47.47 PM (2).jpeg",
+    "برجاندي/WhatsApp Image 2026-12-01 at 4.47.47 PM (2).jpeg",
+    "برجاندي/WhatsApp Image 2026-12-01 at 4.47.47 PM (3).jpeg",
+    "برجاندي/WhatsApp Image 2026-12-01 at 4.47.47 PM (4).jpeg",
+    "برجاندي/WhatsApp Image 2026-12-01 at 4.47.47 PM (5).jpeg",
+    "برجاندي/WhatsApp Image 2026-12-01 at 4.47.48 PM.jpeg",
+    "برجاندي/WhatsApp Image 2026-12-01 at 4.47.48 PM (1).jpeg",
+    "برجاندي/WhatsApp Image 2026-12-01 at 4.47.48 PM (2).jpeg"
+  ]
+};
+
+let selectedColor = "Beige";
+let currentImage = 0;
+
+const mainImg = document.getElementById("pdpMainImg");
+const thumbs = document.getElementById("pdpThumbs");
+const colorButtons = document.querySelectorAll(".sawa-color-btn");
+const selectedColorText = document.getElementById("selectedColor");
+const addButton = document.getElementById("pdpAdd");
+
+function showImage(index) {
+  const images = productColors[selectedColor];
+
+  if (!images || images.length === 0) return;
+
+  currentImage = (index + images.length) % images.length;
+
+  mainImg.src = images[currentImage];
+  mainImg.alt = selectedColor + " Suede Trench Jacket";
+
+  thumbs.querySelectorAll("button").forEach((button, i) => {
+    button.classList.toggle("active", i === currentImage);
+  });
+
+  if (addButton) {
+    addButton.dataset.img = images[currentImage];
+    addButton.dataset.color = selectedColor;
+    addButton.dataset.variant = selectedColor;
+  }
+}
+
+function changeColor(color) {
+  if (!productColors[color] || !productColors[color].length) return;
+
+  selectedColor = color;
+  currentImage = 0;
+  selectedColorText.textContent = color;
+
+  colorButtons.forEach(button => {
+    const active = button.dataset.color === color;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", active);
+  });
+
+  thumbs.innerHTML = "";
+
+  productColors[color].forEach((src, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "pdp-thumb";
+
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = color + " image " + (index + 1);
+    img.loading = "lazy";
+
+    button.appendChild(img);
+
+    button.addEventListener("click", event => {
+      event.preventDefault();
+      event.stopPropagation();
+      showImage(index);
+    });
+
+    thumbs.appendChild(button);
+  });
+
+  showImage(0);
+}
+
+// اختيار اللون
+colorButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    changeColor(button.dataset.color);
+  });
+});
+
+// استبدال الأسهم القديمة لإزالة أي أحداث مرتبطة بها من main.js
+const oldNext = document.querySelector("[data-gallery-next]");
+const oldPrev = document.querySelector("[data-gallery-prev]");
+
+const nextButton = oldNext.cloneNode(true);
+const prevButton = oldPrev.cloneNode(true);
+
+oldNext.replaceWith(nextButton);
+oldPrev.replaceWith(prevButton);
+
+// السهم التالي
+nextButton.addEventListener("click", event => {
+  event.preventDefault();
+  event.stopPropagation();
+  showImage(currentImage + 1);
+});
+
+// السهم السابق
+prevButton.addEventListener("click", event => {
+  event.preventDefault();
+  event.stopPropagation();
+  showImage(currentImage - 1);
+});
+
+// تشغيل اللون الافتراضي
+changeColor("Beige");
+</script>
+
+</body>
+</html>
